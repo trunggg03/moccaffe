@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f7f4ee">
+    <meta name="description" content="Thực đơn cà phê, trà và bánh tươi của Mộc Café. Đặt trước đến lấy hoặc giao tận nơi.">
+    <title>Mộc Café — Cà phê, trà và bánh tươi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Playfair+Display:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/app.css">
+    <script src="/app.js" defer></script>
+    <script src="/chat.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/" aria-label="Mộc Café, về đầu trang">
+          <span class="brand__mark" aria-hidden="true">m</span>
+          <span class="brand__text">
+            <span class="brand__name">Mộc Café</span>
+            <span class="brand__sub">Cà phê &amp; bánh tươi</span>
+          </span>
+        </a>
+        <nav class="header-actions" aria-label="Điều hướng chính">
+          <a class="header-link" href="#menu">Thực đơn</a>
+          <button class="cart-button" id="open-cart" type="button" aria-label="Giỏ hàng, 0 món" aria-haspopup="dialog" aria-controls="cart-dialog">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+              <path d="M3 6h18"></path>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-button__label">Giỏ hàng</span>
+            <span class="cart-button__count" id="cart-count">0</span>
+            <span class="visually-hidden" id="cart-total">0₫</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__inner">
+          <div class="hero__copy">
+            <p class="eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Mở cửa mỗi ngày · Đến lấy hoặc giao tận nơi</span>
+            </p>
+            <h1 id="hero-title">Cà phê pha tay và bánh mới ra lò mỗi sáng</h1>
+            <p class="hero__description">Chọn món từ thực đơn hôm nay của Mộc, đến lấy tại quán không cần chờ hoặc giao tận nơi theo địa chỉ của bạn</p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#menu">
+                <span>Xem thực đơn</span>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="m19 12-7 7-7-7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="hero__media">
+            <img
+              class="hero__image"
+              src="/images/hero-morning.jpg"
+              width="1376"
+              height="768"
+              fetchpriority="high"
+              decoding="async"
+              alt="Ly cà phê sữa đá bằng gốm sáng, bánh croissant bơ và nhánh lá ô-liu trên bàn gỗ dưới ánh nắng sớm"
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="benefits" aria-label="Thông tin phục vụ">
+        <div class="benefits__inner">
+          <div class="benefit-item">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M10 2v2"></path>
+                <path d="M14 2v2"></path>
+                <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path>
+                <path d="M6 2v2"></path>
+              </svg>
+            </span>
+            <div class="benefit-text">
+              <strong>Pha mới theo đơn</strong>
+              <span>Cà phê và trà pha khi bạn đặt</span>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path>
+                <path d="M15 18H9"></path>
+                <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path>
+                <circle cx="17" cy="18" r="2"></circle>
+                <circle cx="7" cy="18" r="2"></circle>
+              </svg>
+            </span>
+            <div class="benefit-text">
+              <strong>Giao tận nơi</strong>
+              <span>Tính phí rõ ràng theo địa chỉ</span>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </span>
+            <div class="benefit-text">
+              <strong>Đặt trước đến lấy</strong>
+              <span>Chuẩn bị sẵn khi bạn ghé quán</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="menu-section" id="menu" aria-labelledby="menu-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Thực đơn</p>
+            <h2 id="menu-title">Món đang phục vụ hôm nay</h2>
+          </div>
+          <span class="menu-count" id="menu-count"></span>
+        </div>
+        <div class="category-list" id="category-list" role="group" aria-label="Lọc theo danh mục"></div>
+        <p class="status-message" id="menu-status" role="status" aria-live="polite">Đang tải thực đơn…</p>
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <a class="brand brand--footer" href="/" aria-label="Mộc Café">
+          <span class="brand__mark" aria-hidden="true">m</span>
+          <span class="brand__name">Mộc Café</span>
+        </a>
+        <p class="site-footer__tagline">Cà phê, trà và bánh tươi mỗi ngày</p>
+        <span class="site-footer__copy">© 2026 Mộc Café</span>
+      </div>
+    </footer>
+
+    <dialog class="sheet" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="sheet__handle" aria-hidden="true"></div>
+      <div class="sheet__heading">
+        <div>
+          <p class="eyebrow">Đơn của bạn</p>
+          <h2 id="cart-title">Giỏ hàng</h2>
+        </div>
+        <button class="icon-button" type="button" data-close="cart-dialog" aria-label="Đóng giỏ hàng">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-summary">
+        <div class="cart-summary__row">
+          <span>Tạm tính</span>
+          <strong id="cart-subtotal">0₫</strong>
+        </div>
+        <p>Phí giao hàng được tính ở bước tiếp theo</p>
+      </div>
+      <button class="button button--primary button--wide" id="checkout-button" type="button" disabled>
+        <span>Tiếp tục đặt món</span>
+        <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </button>
+    </dialog>
+
+    <dialog class="sheet sheet--checkout" id="checkout-dialog" aria-labelledby="checkout-title">
+      <div class="sheet__handle" aria-hidden="true"></div>
+      <div class="sheet__heading">
+        <div>
+          <p class="eyebrow">Hoàn tất đơn</p>
+          <h2 id="checkout-title">Thông tin nhận món</h2>
+        </div>
+        <button class="icon-button" type="button" data-close="checkout-dialog" aria-label="Đóng đặt món">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <form id="checkout-form">
+        <fieldset class="fulfillment-options">
+          <legend>Hình thức nhận món</legend>
+          <label class="choice-card" id="delivery-choice">
+            <input type="radio" name="fulfillmentType" value="delivery">
+            <span>
+              <strong id="delivery-choice-title">Giao tận nhà</strong>
+              <small id="delivery-choice-help">Phí giao hàng 15.000₫</small>
+            </span>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="fulfillmentType" value="pickup" checked>
+            <span>
+              <strong>Đến lấy tại quán</strong>
+              <small>Mộc chuẩn bị sẵn cho bạn</small>
+            </span>
+          </label>
+        </fieldset>
+
+        <label class="field-label" for="customer-name">Tên của bạn</label>
+        <input class="text-field" id="customer-name" name="customerName" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Nguyễn An" required>
+
+        <label class="field-label" for="customer-phone">Số điện thoại</label>
+        <input class="text-field" id="customer-phone" name="customerPhone" type="tel" inputmode="tel" autocomplete="tel" minlength="8" maxlength="20" placeholder="090 123 4567" required>
+
+        <div id="address-group">
+          <label class="field-label" id="delivery-street-label" for="delivery-street">Số nhà, tên đường</label>
+          <input class="text-field" id="delivery-street" name="deliveryStreet" type="text" autocomplete="address-line1" maxlength="180" placeholder="Số nhà, tên đường">
+          <div class="address-selects" id="ghn-address-selects">
+            <label>
+              <span class="field-label">Tỉnh / thành phố</span>
+              <select class="text-field" id="delivery-province" name="deliveryProvince">
+                <option value="">Chọn tỉnh / thành</option>
+              </select>
+            </label>
+            <label>
+              <span class="field-label">Quận / huyện</span>
+              <select class="text-field" id="delivery-district" name="deliveryDistrict" disabled>
+                <option value="">Chọn quận / huyện</option>
+              </select>
+            </label>
+            <label>
+              <span class="field-label">Phường / xã</span>
+              <select class="text-field" id="delivery-ward" name="deliveryWard" disabled>
+                <option value="">Chọn phường / xã</option>
+              </select>
+            </label>
+          </div>
+          <p class="quote-message" id="shipping-quote" role="status" aria-live="polite">Chọn địa chỉ để tính phí vận chuyển</p>
+        </div>
+
+        <label class="field-label" for="customer-note">Ghi chú <span>(không bắt buộc)</span></label>
+        <textarea class="text-field text-field--area" id="customer-note" name="customerNote" maxlength="500" placeholder="Ít đá, gọi trước khi giao"></textarea>
+
+        <fieldset class="payment-options">
+          <legend>Phương thức thanh toán</legend>
+          <label class="choice-card">
+            <input type="radio" name="paymentMethod" value="cash" checked>
+            <span>
+              <strong>Thanh toán khi nhận món</strong>
+              <small>Tiền mặt khi nhận hàng hoặc tại quán</small>
+            </span>
+          </label>
+          <label class="choice-card" id="bank-transfer-choice">
+            <input type="radio" name="paymentMethod" value="bank_transfer">
+            <span>
+              <strong>Chuyển khoản ngân hàng</strong>
+              <small id="bank-transfer-help">Thông tin chuyển khoản sẽ hiển thị sau khi đặt hàng</small>
+            </span>
+          </label>
+          <label class="choice-card" id="vnpay-choice">
+            <input type="radio" name="paymentMethod" value="vnpay">
+            <span>
+              <strong>Thanh toán online qua VNPay</strong>
+              <small>Thẻ ngân hàng, ứng dụng ngân hàng hoặc QR</small>
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="checkout-total">
+          <span>
+            Tổng thanh toán
+            <small id="payment-summary">Thanh toán khi nhận món</small>
+          </span>
+          <strong id="checkout-total">0₫</strong>
+        </div>
+        <p class="form-error" id="checkout-error" role="alert" hidden></p>
+        <button class="button button--primary button--wide" id="place-order" type="submit">
+          <span>Đặt món ngay</span>
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+      </form>
+
+      <div class="order-success" id="order-success" hidden>
+        <span class="success-mark" aria-hidden="true">
+          <svg class="icon icon--lg" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+        </span>
+        <h3>Mộc đã nhận đơn</h3>
+        <p>Đơn hàng <strong class="order-code" id="success-order-id"></strong> đã được ghi nhận. Mộc sẽ liên hệ với bạn sớm.</p>
+        <p class="success-total" id="success-total"></p>
+        <div class="bank-transfer-instructions" id="bank-transfer-instructions" hidden></div>
+        <button class="button button--primary button--wide" type="button" data-close="checkout-dialog">
+          <span>Về thực đơn</span>
+        </button>
+      </div>
+    </dialog>
+
+    <aside class="chat-widget" aria-label="Trợ lý Mộc Café">
+      <section class="chat-panel" id="chat-panel" aria-labelledby="chat-title" hidden>
+        <header class="chat-panel__header">
+          <div>
+            <p class="eyebrow">Trợ lý Mộc Café</p>
+            <h2 id="chat-title">Hỏi đáp thực đơn</h2>
+          </div>
+          <button class="icon-button" id="chat-close" type="button" aria-label="Đóng trò chuyện">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </header>
+        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+        <p class="chat-status" id="chat-status" role="status" aria-live="polite"></p>
+        <form class="chat-form" id="chat-form">
+          <label class="visually-hidden" for="chat-input">Tin nhắn của bạn</label>
+          <input class="text-field" id="chat-input" name="message" type="text" maxlength="500" placeholder="Hỏi về thực đơn, giá hoặc giao hàng" autocomplete="off" required>
+          <button class="button button--primary chat-submit" type="submit" aria-label="Gửi tin nhắn">Gửi</button>
+        </form>
+      </section>
+      <button class="chat-toggle" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+        </svg>
+        <span>Chat với Mộc</span>
+      </button>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
